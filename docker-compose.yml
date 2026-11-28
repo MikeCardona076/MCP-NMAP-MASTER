@@ -1,0 +1,23 @@
+services:
+  nmap:
+    build: .
+    container_name: SERVER-NMAP-MCP
+    command: python server.py
+
+    ports:
+      - "8002:8000"
+
+    cap_add:
+      - NET_ADMIN
+      - NET_RAW
+
+    tty: true
+    stdin_open: true
+
+    networks:
+      - nmap_network_MPC
+
+networks:
+  nmap_network_MPC:
+    driver: bridge
+
